@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#f3efe6" />
+<title>后台 · 郑宇彬的小窝</title>
+<style>
+  :root{
+    --paper:#f3efe6; --paper-2:#fbf8f1; --ink:#16170f; --ink-2:#4a4a3e; --ink-3:#8a8578;
+    --line:rgba(22,23,15,.12); --line-2:rgba(22,23,15,.24); --gold:#a8813f; --danger:#a3423a;
+    --ok:#5d7a46;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(rgba(22,23,15,.045) 1px,transparent 1px);background-size:22px 22px}
+  a{color:inherit}
+  .top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;padding:12px 20px;
+    background:rgba(243,239,230,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .top .brand{font-family:var(--serif);font-size:18px;letter-spacing:.03em;text-decoration:none}
+  .top .brand em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ink-3);margin-left:8px}
+  .top .st{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-3);display:inline-flex;align-items:center;gap:6px}
+  .top .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#b9b4a6}
+  .top .st.on::before{background:var(--ok)}
+  .top .st.ro::before{background:var(--gold)}
+  .top .sp{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .tabs{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto;
+    background:rgba(251,248,241,.6);position:sticky;top:57px;z-index:35}
+  .tabs button{border:none;background:none;padding:12px 14px;font-size:13px;color:var(--ink-3);cursor:pointer;
+    border-bottom:2px solid transparent;white-space:nowrap;letter-spacing:.03em}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--gold)}
+  main{max-width:1040px;margin:0 auto;padding:24px 20px 90px}
+  .panel[hidden]{display:none}
+  h2{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 4px}
+  h3{font-family:var(--serif);font-weight:400;font-size:17px;margin:0 0 8px}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:20px;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -34px rgba(22,23,15,.5);margin-bottom:16px}
+  .hint{font-size:12px;color:var(--ink-3);line-height:1.7;margin:8px 0 0}
+  .hint b{color:var(--ink-2);font-weight:600}
+  .hint code,code{font-family:var(--mono);font-size:11px;background:rgba(22,23,15,.06);padding:1px 5px;border-radius:4px}
+  input[type=text],input[type=password],input[type=url],input[type=date],input[type=number],textarea,select{
+    width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;
+    outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(168,129,63,.14)}
+  textarea{resize:vertical;min-height:80px;line-height:1.65}
+  textarea.mono{font-family:var(--mono);font-size:12.5px;line-height:1.75}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:9px;
+    padding:8px 14px;transition:background .15s,border-color .15s,opacity .15s}
+  button:hover{background:#f6f2e8}
+  button.primary{background:var(--ink);color:#f7f3ea;border-color:var(--ink)}
+  button.primary:hover{background:#2a2b20}
+  button.ghost{background:transparent}
+  button.danger{color:var(--danger);border-color:rgba(163,66,58,.32)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+  .bar .cnt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink-3)}
+  .bar .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .item{display:grid;grid-template-columns:88px 1fr auto;gap:13px;align-items:center;padding:11px 12px;
+    background:var(--paper-2);border:1px solid var(--line);border-radius:13px}
+  .item.plain{grid-template-columns:1fr auto}
+  .thumb{width:88px;height:66px;border-radius:8px;overflow:hidden;background:#e7e2d6;display:grid;place-items:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb span{font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
+  .item .t{font-family:var(--serif);font-size:16.5px;line-height:1.35}
+  .item .m{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);margin-top:3px}
+  .item .s{font-size:12px;color:var(--ink-2);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item .acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+  .item .acts button{padding:5px 9px;font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  label.f{display:block;margin-top:12px}
+  label.f>span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-3);margin-bottom:5px}
+  .modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px}
+  .modal[hidden]{display:none}
+  .modal__mask{position:absolute;inset:0;background:rgba(22,23,15,.45);backdrop-filter:blur(3px)}
+  .modal__panel{position:relative;width:min(780px,100%);max-height:88vh;overflow:auto;background:var(--paper-2);
+    border-radius:18px;padding:20px 22px;box-shadow:0 30px 70px -30px rgba(22,23,15,.7)}
+  .modal__head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .modal__head h3{margin:0;font-size:19px}
+  .modal__head .x{margin-left:auto;border:none;background:none;font-size:17px;line-height:1;padding:4px 6px;color:var(--ink-3)}
+  .seg{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden;margin-left:auto}
+  .seg button{border:none;border-radius:0;padding:5px 11px;font-size:12px;background:#fff}
+  .seg button.on{background:var(--ink);color:#f7f3ea}
+  .preview{border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px 18px;margin-top:12px;font-size:13.5px;line-height:1.8;min-height:120px}
+  .preview h1,.preview h2,.preview h3{font-family:var(--serif);font-weight:400}
+  .preview h1{font-size:20px} .preview h2{font-size:18px} .preview h3{font-size:16px}
+  .preview pre{background:#f4f1e8;padding:10px 12px;border-radius:8px;overflow:auto;font-family:var(--mono);font-size:12px}
+  .preview code{font-family:var(--mono);font-size:12px;background:#f4f1e8;padding:1px 4px;border-radius:3px}
+  .preview pre code{background:none;padding:0}
+  .preview blockquote{border-left:2px solid var(--line-2);margin:10px 0;padding-left:12px;color:var(--ink-2)}
+  .preview ul{padding-left:20px}
+  .preview img{max-width:100%}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .kv div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kv b{display:block;font-family:var(--serif);font-size:19px;font-weight:400;line-height:1.2}
+  .kv span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3)}
+  .commits{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .commits li{display:flex;gap:10px;font-size:12px;color:var(--ink-2);align-items:baseline}
+  .commits code{background:none;color:var(--ink-3);font-size:11px}
+  .commits em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:95;max-width:min(600px,92vw);
+    background:rgba(22,23,15,.93);color:#f7f3ea;font-size:13px;padding:11px 16px;border-radius:11px;opacity:0;
+    pointer-events:none;transition:opacity .2s,transform .2s;line-height:1.55}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .toast.err{background:#7d2b25}
+  .toast.ok{background:#3d5230}
+  .cover-row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:start;margin-top:12px}
+  .cover-prev{width:150px;height:112px;border-radius:9px;overflow:hidden;background:#e7e2d6;border:1px solid var(--line);display:grid;place-items:center}
+  .cover-prev img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover-prev span{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+  .social-row{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;gap:8px;margin-top:8px;align-items:center}
+  .social-row input{padding:7px 9px;font-size:13px}
+  .imggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px}
+  .imggrid figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .imggrid img{width:100%;height:82px;object-fit:cover;display:block;background:#e7e2d6}
+  .imggrid figcaption{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);padding:5px 6px;word-break:break-all;line-height:1.4}
+  .selftest{position:fixed;left:6px;top:6px;z-index:99;background:#fff;border:1px solid #333;padding:6px;font-size:10.5px;font-family:monospace;max-width:70vw;word-break:break-all}
+  .empty{padding:16px;text-align:center;color:var(--ink-3);font-size:12.5px;border:1px dashed var(--line-2);border-radius:10px}
+  @media (max-width:680px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .item{grid-template-columns:70px 1fr;grid-template-areas:"thumb body" "acts acts"}
+    .thumb{width:70px;height:54px;grid-area:thumb}
+    .item .body{grid-area:body}
+    .item .acts{grid-area:acts;justify-content:flex-start}
+    .cover-row{grid-template-columns:1fr}
+    .social-row{grid-template-columns:1fr;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+    .tabs{top:auto;position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="../index.html">小窝<em>ADMIN</em></a>
+  <span class="st" id="st">未连接</span>
+  <div class="sp">
+    <a href="../index.html" style="font-size:12px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px">看主页</a>
+    <button id="btnKey" class="ghost" style="font-size:12px;padding:6px 11px">令牌</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="home" class="on">概览</button>
+  <button data-tab="posts">文章</button>
+  <button data-tab="works">作品</button>
+  <button data-tab="profile">资料</button>
+  <button data-tab="copy">主页文案</button>
+  <button data-tab="media">图片素材</button>
+</nav>
+
+<main>
+
+  <!-- ============ 概览 ============ -->
+  <section class="panel" data-panel="home">
+    <div class="card">
+      <h2>小窝后台</h2>
+      <p class="hint">
+        这里直接改 GitHub 仓库 <code>byuyan/byuyan.github.io</code> 里的源文件，一次保存一个提交，Pages 约 2–4 分钟后全站生效。
+        令牌只存在这台机器的浏览器里，不上传。
+      </p>
+      <div class="kv" id="kvBox">
+        <div><b>—</b><span>文章</span></div>
+        <div><b>—</b><span>作品</span></div>
+        <div><b>—</b><span>最近提交</span></div>
+        <div><b>—</b><span>令牌</span></div>
+      </div>
+      <div class="row">
+        <button id="btnRefresh" class="primary">重新读取线上数据</button>
+        <button id="btnOpenHome" class="ghost">打开主页</button>
+        <button id="btnOpenIntro" class="ghost">打开介绍页</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>最近的提交</h3>
+      <ul class="commits" id="commitList"><li><span>读取中…</span></li></ul>
+      <p class="hint">这里能对上每次后台保存，万一改坏了，回 GitHub 的历史里还原那一个文件即可。</p>
+    </div>
+  </section>
+
+  <!-- ============ 文章 ============ -->
+  <section class="panel" data-panel="posts" hidden>
+    <div class="bar">
+      <span class="cnt" id="postCnt">—</span>
+      <div class="sp">
+        <button id="btnPostAdd" class="primary">＋ 写一篇</button>
+        <button id="btnPostReload" class="ghost">重新读取</button>
+      </div>
+    </div>
+    <ul class="list" id="postList"></ul>
+    <p class="hint">
+      文章由 <code>assets/data/posts.json</code> 索引 + <code>posts/&lt;slug&gt;.md</code> 正文组成，保存时会同时写这两个文件，列表按日期倒序。
+    </p>
+  </section>
+
+  <!-- ============ 作品 ============ -->
+  <section class="panel" data-panel="works" hidden>
+    <div class="bar">
+      <span class="cnt" id="workCnt">—</span>
+      <div class="sp">
+        <button id="btnWorkAdd" class="primary">＋ 新增一件</button>
+        <button id="btnWorkReload" class="ghost">重新读取</button>
+      </div>
+    </div>
+    <ul class="list" id="workList"></ul>
+    <p class="hint">作品存在介绍页的 <code>about-site/assets/js/content.js</code> 的 <code>projects</code> 里，保存后主页介绍页的成果区会一起变。</p>
+  </section>
+
+  <!-- ============ 资料 ============ -->
+  <section class="panel" data-panel="profile" hidden>
+    <div class="card">
+      <h3>介绍页 · 名片</h3>
+      <div class="grid2">
+        <label class="f"><span>姓名</span><input type="text" id="pf-name" /></label>
+        <label class="f"><span>英文名</span><input type="text" id="pf-nameEn" /></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>身份（长）</span><input type="text" id="pf-role" /></label>
+        <label class="f"><span>标签（短）</span><input type="text" id="pf-roleShort" /></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>学校</span><input type="text" id="pf-school" /></label>
+        <label class="f"><span>所在地</span><input type="text" id="pf-location" /></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>状态标签</span><input type="text" id="pf-availability" /></label>
+        <label class="f"><span>在做的事</span><input type="text" id="pf-status" /></label>
+      </div>
+      <div class="grid2">
+        <label class="f"><span>标语第一行</span><input type="text" id="pf-tag0" /></label>
+        <label class="f"><span>标语第二行</span><input type="text" id="pf-tag1" /></label>
+      </div>
+      <label class="f"><span>自我介绍（介绍页开头那段）</span><textarea id="pf-intro" style="min-height:100px"></textarea></label>
+      <div class="grid2">
+        <label class="f"><span>邮箱</span><input type="text" id="pf-email" /></label>
+        <label class="f"><span>头像路径</span><input type="text" id="pf-avatar" /></label>
+      </div>
+
+      <h3 style="margin-top:22px">社交账号</h3>
+      <div id="socialBox"></div>
+      <div class="row"><button id="btnSocialAdd" class="ghost">＋ 加一条</button></div>
+
+      <div class="row" style="justify-content:flex-end">
+        <button id="btnProfileSave" class="primary">保存名片</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>介绍页 · 关于我（分段正文）</h3>
+      <p class="hint" style="margin-top:0">下面每一段 = 介绍页「关于」里的一个段落。段落之间空一行分隔，想拆段或合段都直接改。</p>
+      <textarea id="bioText" class="mono" style="min-height:260px"></textarea>
+      <div class="row" style="justify-content:flex-end">
+        <button id="btnBioSave" class="primary">保存正文</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主页文案 ============ -->
+  <section class="panel" data-panel="copy" hidden>
+    <div class="card">
+      <h3>主页「关于」</h3>
+      <label class="f"><span>那段话</span><textarea id="cp-about" style="min-height:80px"></textarea></label>
+      <label class="f"><span>标签（逗号分隔）</span><input type="text" id="cp-tags" /></label>
+      <div class="grid3">
+        <label class="f"><span>链接 1 · 名字</span><input type="text" id="cp-l1n" /></label>
+        <label class="f"><span>链接 1 · 显示</span><input type="text" id="cp-l1v" /></label>
+        <label class="f"><span>链接 1 · 地址</span><input type="text" id="cp-l1u" /></label>
+      </div>
+      <div class="grid3">
+        <label class="f"><span>链接 2 · 名字</span><input type="text" id="cp-l2n" /></label>
+        <label class="f"><span>链接 2 · 显示</span><input type="text" id="cp-l2v" /></label>
+        <label class="f"><span>链接 2 · 地址</span><input type="text" id="cp-l2u" /></label>
+      </div>
+      <div class="grid3">
+        <label class="f"><span>链接 3 · 名字</span><input type="text" id="cp-l3n" /></label>
+        <label class="f"><span>链接 3 · 显示</span><input type="text" id="cp-l3v" /></label>
+        <label class="f"><span>链接 3 · 地址</span><input type="text" id="cp-l3u" /></label>
+      </div>
+      <h3 style="margin-top:22px">页脚</h3>
+      <div class="grid2">
+        <label class="f"><span>左</span><input type="text" id="cp-f1" /></label>
+        <label class="f"><span>右</span><input type="text" id="cp-f2" /></label>
+      </div>
+      <div class="row" style="justify-content:flex-end">
+        <button id="btnCopySave" class="primary">保存主页文案</button>
+      </div>
+      <p class="hint">只动「关于」这一块和页脚，主页其他结构、动效一律不碰。</p>
+    </div>
+  </section>
+
+  <!-- ============ 图片 ============ -->
+  <section class="panel" data-panel="media" hidden>
+    <div class="card">
+      <h3>上传图片</h3>
+      <div class="grid2">
+        <label class="f"><span>存到哪个目录</span>
+          <select id="md-dir">
+            <option value="nest/assets/img/">主页图片 · nest/assets/img/</option>
+            <option value="nest/about-site/assets/img/">介绍页图片 · about-site/assets/img/</option>
+          </select>
+        </label>
+        <label class="f"><span>文件名（英文小写，不带后缀）</span><input type="text" id="md-name" placeholder="my-photo" /></label>
+      </div>
+      <label class="f"><span>选图</span><input type="file" id="md-file" accept="image/*" /></label>
+      <div class="row">
+        <button id="btnUpload" class="primary">压图并上传</button>
+        <span class="hint" id="md-tip" style="margin:0"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>已有图片</h3>
+      <p class="hint" style="margin-top:0">点文件名可以复制路径。大图会压缩到最长边 1600px 再存。</p>
+      <div class="imggrid" id="imgGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 令牌 -->
+<div class="modal" id="keyModal" hidden>
+  <div class="modal__mask" data-close></div>
+  <div class="modal__panel" style="width:min(560px,100%)" role="dialog" aria-modal="true" aria-label="GitHub 令牌">
+    <div class="modal__head"><h3>连接 GitHub</h3><button class="x" data-close>✕</button></div>
+    <p class="hint" style="margin-top:0">
+      没有服务器，所以写入靠一枚 GitHub 细粒度令牌：只授权 <b>byuyan/byuyan.github.io</b> 这一个仓库，权限只给
+      <b>Contents: Read and write</b>。它只保存在这台机器的浏览器里。
+    </p>
+    <label class="f"><span>令牌</span><input type="password" id="keyInput" placeholder="github_pat_…" autocomplete="off" spellcheck="false" /></label>
+    <div class="row">
+      <button class="primary" id="btnKeySave">保存并连接</button>
+      <button class="ghost" id="btnKeyClear">忘掉令牌</button>
+      <button class="ghost" data-close>取消</button>
+    </div>
+    <p class="hint">
+      GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token；
+      Repository access 选 Only select repositories（只勾 byuyan.github.io）；Permissions → Repository permissions → Contents: Read and write。
+    </p>
+  </div>
+</div>
+
+<!-- 文章编辑 -->
+<div class="modal" id="postModal" hidden>
+  <div class="modal__mask" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-label="编辑文章">
+    <div class="modal__head">
+      <h3 id="postTitle">写一篇</h3>
+      <div class="seg"><button id="segEdit" class="on">编辑</button><button id="segPrev">预览</button></div>
+      <button class="x" data-close>✕</button>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>标题</span><input type="text" id="po-title" /></label>
+      <label class="f"><span>slug（英文小写，决定文件名）</span><input type="text" id="po-slug" placeholder="my-first-post" /></label>
+    </div>
+    <div class="grid3">
+      <label class="f"><span>日期</span><input type="date" id="po-date" /></label>
+      <label class="f"><span>标签</span><input type="text" id="po-tag" placeholder="建站笔记" /></label>
+      <label class="f"><span>阅读分钟</span><input type="number" id="po-min" min="1" max="120" /></label>
+    </div>
+    <label class="f"><span>摘要（列表上显示）</span><textarea id="po-summary" style="min-height:60px"></textarea></label>
+    <label class="f"><span>正文（Markdown）</span><textarea id="po-body" class="mono" style="min-height:300px"></textarea></label>
+    <div class="preview" id="po-preview" hidden></div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="ghost" data-close>取消</button>
+      <button class="primary" id="btnPostSave">保存并上线</button>
+    </div>
+  </div>
+</div>
+
+<!-- 作品编辑 -->
+<div class="modal" id="workModal" hidden>
+  <div class="modal__mask" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-label="编辑作品">
+    <div class="modal__head"><h3 id="wkTitle">编辑作品</h3><button class="x" data-close>✕</button></div>
+    <div class="grid2">
+      <label class="f"><span>标题</span><input type="text" id="wk-title" /></label>
+      <label class="f"><span>英文名 / 小标</span><input type="text" id="wk-en" /></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>分类</span><input type="text" id="wk-category" /></label>
+      <label class="f"><span>年份</span><input type="text" id="wk-year" /></label>
+    </div>
+    <label class="f"><span>一句话简介（卡片上）</span><textarea id="wk-summary"></textarea></label>
+    <label class="f"><span>详细说明（点开后）</span><textarea id="wk-description" style="min-height:110px"></textarea></label>
+    <div class="grid2">
+      <label class="f"><span>作品链接</span><input type="url" id="wk-link" placeholder="https://…" /></label>
+      <label class="f"><span>右上角短标签</span><input type="text" id="wk-highlight" /></label>
+    </div>
+    <div class="grid2">
+      <label class="f"><span>关键词（逗号分隔）</span><input type="text" id="wk-tags" /></label>
+      <label class="f"><span>id（英文小写）</span><input type="text" id="wk-id" /></label>
+    </div>
+    <div class="cover-row">
+      <div class="cover-prev" id="wkCoverPrev"></div>
+      <div>
+        <label class="f" style="margin-top:0"><span>封面（本地上传，压到 1200px 宽）</span><input type="file" id="wk-file" accept="image/*" /></label>
+        <label class="f"><span>或填路径</span><input type="text" id="wk-cover" placeholder="assets/img/cover-xxx.jpg" /></label>
+        <label style="display:inline-flex;gap:7px;align-items:center;font-size:12px;color:var(--ink-2);margin-top:10px">
+          <input type="checkbox" id="wk-feat" style="width:auto" /> 精选（排在前面）
+        </label>
+        <details style="margin-top:10px"><summary style="font-family:var(--mono);font-size:10.5px;color:var(--ink-3);cursor:pointer">配色</summary>
+          <div class="grid2" style="margin-top:8px">
+            <label class="f" style="margin-top:0"><span>accent</span><input type="text" id="wk-accent" /></label>
+            <label class="f" style="margin-top:0"><span>ink</span><input type="text" id="wk-ink" /></label>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="ghost" data-close>取消</button>
+      <button class="primary" id="btnWorkSave">保存并上线</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CFG = { owner:"byuyan", repo:"byuyan.github.io", branch:"main" };
+  var LIVE = "https://byuyan.github.io/nest/";
+  var P = {
+    home:   "nest/index.html",
+    posts:  "nest/assets/data/posts.json",
+    content:"nest/about-site/assets/js/content.js",
+    intro:  "nest/about-site/index.html",
+    img1:   "nest/assets/img/",
+    img2:   "nest/about-site/assets/img/"
+  };
+  var KEY_STORE = "nest.admin.pat.v2";
+
+  var S = { pat:"", cache:new Map(), tab:"home", posts:null, projects:null,
+            content:null, contentObj:null, home:null, intro:null,
+            editingPost:-1, editingWork:-1, postMode:"edit" };
+
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- 基础工具 ---------- */
+  var toastTimer = null;
+  function toast(msg, kind){
+    var t = $("#toast");
+    t.textContent = msg;
+    t.className = "toast on" + (kind ? " " + kind : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.className = "toast"; }, kind === "err" ? 7000 : 4200);
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function setSt(text, cls){
+    var el = $("#st");
+    el.textContent = text;
+    el.className = "st" + (cls ? " " + cls : "");
+  }
+  function enc64(str){
+    var bytes = new TextEncoder().encode(str), bin = "", i;
+    for (i = 0; i < bytes.length; i += 8192){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + 8192, bytes.length)));
+    }
+    return btoa(bin);
+  }
+  function dec64(b64){
+    var bin = atob(String(b64).replace(/[\r\n\s]/g, "")), len = bin.length, bytes = new Uint8Array(len), i;
+    for (i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  /* ---------- GitHub ---------- */
+  function gh(method, path, body){
+    var headers = { "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28" };
+    if (S.pat) headers["Authorization"] = "Bearer " + S.pat;
+    return fetch("https://api.github.com/repos/" + CFG.owner + "/" + CFG.repo + (path || ""), {
+      method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store"
+    }).then(function(res){
+      return res.text().then(function(txt){
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch(e){}
+        if (!res.ok){
+          var m = (data && data.message) ? data.message : ("HTTP " + res.status);
+          if (res.status === 401) m = "令牌无效或过期（401）";
+          if (res.status === 404) m = "找不到文件，或令牌没有这个仓库的 Contents 权限（404）";
+          if (res.status === 403) m = "权限不足或被限流（403）：" + m;
+          if (res.status === 409) m = "文件在别处刚被改过（409），点「重新读取」再来一次";
+          if (res.status === 422) m = "提交被拒绝（422）：" + m;
+          throw new Error(m);
+        }
+        return data;
+      });
+    });
+  }
+
+  async function readFile(path){
+    if (S.cache.has(path)) return S.cache.get(path);
+    var data = await gh("GET", "/contents/" + path + "?ref=" + CFG.branch);
+    var text;
+    if (data.content && data.encoding === "base64") text = dec64(data.content);
+    else if (data.sha){ var blob = await gh("GET", "/git/blobs/" + data.sha); text = dec64(blob.content); }
+    else text = "";
+    var rec = { sha: data.sha, text: text };
+    S.cache.set(path, rec);
+    return rec;
+  }
+
+  async function commitAll(changes, message){
+    if (!S.pat) throw new Error("还没有填 GitHub 令牌，无法写入");
+    var refRes = await gh("GET", "/git/ref/heads/" + CFG.branch);
+    var head = refRes.object.sha;
+    var headCommit = await gh("GET", "/git/commits/" + head);
+    var baseTree = headCommit.tree.sha;
+    var entries = [], i, ch, blob;
+    for (i = 0; i < changes.length; i++){
+      ch = changes[i];
+      if (ch.del){ entries.push({ path: ch.path, mode: "100644", type: "blob", sha: null }); continue; }
+      blob = await gh("POST", "/git/blobs", ch.base64 != null
+        ? { content: ch.base64, encoding: "base64" }
+        : { content: ch.text, encoding: "utf-8" });
+      entries.push({ path: ch.path, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    var tree = await gh("POST", "/git/trees", { base_tree: baseTree, tree: entries });
+    var cmt = await gh("POST", "/git/commits", { message: message, tree: tree.sha, parents: [head] });
+    await gh("PATCH", "/git/refs/heads/" + CFG.branch, { sha: cmt.sha, force: false });
+    changes.forEach(function(c){ S.cache.delete(c.path); });
+    return cmt;
+  }
+
+  /* ---------- 通用：定位并替换 JS 对象块 ---------- */
+  function findBlock(src, key){
+    var re = new RegExp("(^|\\n)([ \\t]*)" + key + "\\s*:\\s*([\\{\\[])");
+    var m = re.exec(src);
+    if (!m) return null;
+    var open = m.index + m[0].length - 1;
+    var depth = 0, q = null, esc2 = false, j, ch;
+    for (j = open; j < src.length; j++){
+      ch = src.charAt(j);
+      if (q){
+        if (esc2){ esc2 = false; continue; }
+        if (ch === "\\"){ esc2 = true; continue; }
+        if (ch === q){ q = null; }
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === "`"){ q = ch; continue; }
+      if (ch === "{" || ch === "[" || ch === "(") depth++;
+      else if (ch === "}" || ch === "]" || ch === ")"){ depth--; if (depth === 0) break; }
+    }
+    if (depth !== 0) return null;
+    return { start: open, end: j + 1, indent: m[2] };
+  }
+
+  function indentBlock(text, indent){
+    var lines = String(text).split("\n");
+    return lines.map(function(l, i){ return i === 0 ? l : indent + l; }).join("\n");
+  }
+
+  function loadContentObj(src){
+    var w = {};
+    var fn = new Function("window", src + "\n;return window.PORTFOLIO_DEFAULT || null;");
+    var obj = fn(w);
+    if (!obj) throw new Error("content.js 里没有 PORTFOLIO_DEFAULT");
+    return obj;
+  }
+
+  function serProfile(p){
+    var out = [];
+    out.push("{");
+    out.push("    name: " + JSON.stringify(p.name) + ",");
+    out.push("    nameEn: " + JSON.stringify(p.nameEn) + ",");
+    out.push("    role: " + JSON.stringify(p.role) + ",");
+    out.push("    roleShort: " + JSON.stringify(p.roleShort) + ",");
+    out.push("    school: " + JSON.stringify(p.school) + ",");
+    out.push("    location: " + JSON.stringify(p.location) + ",");
+    out.push("    availability: " + JSON.stringify(p.availability) + ",");
+    out.push("    status: " + JSON.stringify(p.status) + ",");
+    out.push("    tagline: [" + JSON.stringify(p.tagline[0] || "") + ", " + JSON.stringify(p.tagline[1] || "") + "],");
+    out.push("    intro:");
+    out.push("      " + JSON.stringify(p.intro) + ",");
+    out.push("    email: " + JSON.stringify(p.email) + ",");
+    out.push("    avatar: " + JSON.stringify(p.avatar) + ",");
+    out.push("    socials: [");
+    var sc = p.socials || [];
+    sc.forEach(function(s, i){
+      out.push("      { label: " + JSON.stringify(s.label) + ", handle: " + JSON.stringify(s.handle) + ", url: " + JSON.stringify(s.url) + " }" + (i < sc.length - 1 ? "," : ""));
+    });
+    out.push("    ]");
+    out.push("  }");
+    return out.join("\n");
+  }
+
+  function serProjects(list){
+    var json = JSON.stringify(list, null, 2).split("\n");
+    return json.map(function(l, i){ return i === 0 ? l : "  " + l; }).join("\n");
+  }
+
+  /* ---------- 标签页 ---------- */
+  function showTab(name){
+    S.tab = name;
+    $$("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === name); });
+    $$(".panel").forEach(function(p){ p.hidden = p.dataset.panel !== name; });
+    if (name === "posts") loadPosts();
+    if (name === "works") loadProjects();
+    if (name === "profile") loadProfile();
+    if (name === "copy") loadCopy();
+    if (name === "media") loadMedia();
+  }
+  $("#tabs").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-tab]");
+    if (b) showTab(b.dataset.tab);
+  });
+
+  /* ---------- 概览 ---------- */
+  async function loadHome(){
+    try {
+      setSt(S.pat ? "已连接 · 可写" : "只读（未填令牌）", S.pat ? "on" : "ro");
+      var postsRec = await readFile(P.posts);
+      var posts = JSON.parse(postsRec.text);
+      var contentRec = await readFile(P.content);
+      var obj = loadContentObj(contentRec.text);
+      var commits = await gh("GET", "/commits?per_page=6");
+      var kv = $$("#kvBox > div");
+      kv[0].innerHTML = "<b>" + posts.length + "</b><span>文章</span>";
+      kv[1].innerHTML = "<b>" + ((obj.projects || []).length) + "</b><span>作品</span>";
+      kv[2].innerHTML = "<b>" + (commits[0] ? commits[0].sha.slice(0, 7) : "—") + "</b><span>最近提交</span>";
+      kv[3].innerHTML = "<b>" + (S.pat ? "已填" : "未填") + "</b><span>令牌</span>";
+      $("#commitList").innerHTML = commits.map(function(c){
+        var d = new Date(c.commit.author.date);
+        var t = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") + " " +
+                String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+        return '<li><code>' + c.sha.slice(0, 7) + '</code><span>' + esc((c.commit.message || "").split("\n")[0]) + '</span><em>' + t + '</em></li>';
+      }).join("");
+      S.posts = posts;
+      S.content = contentRec.text;
+      S.contentObj = obj;
+      S.projects = obj.projects || [];
+    } catch(err){
+      setSt("读取失败");
+      toast(err.message || String(err), "err");
+    }
+  }
+
+  /* ---------- 文章 ---------- */
+  async function loadPosts(){
+    if (!S.posts){
+      try {
+        var rec = await readFile(P.posts);
+        S.posts = JSON.parse(rec.text);
+      } catch(err){ toast(err.message || String(err), "err"); return; }
+    }
+    renderPosts();
+  }
+
+  function renderPosts(){
+    var list = $("#postList");
+    var arr = (S.posts || []).slice().sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+    $("#postCnt").textContent = arr.length + " 篇 · 按日期倒序";
+    if (!arr.length){ list.innerHTML = '<li class="empty">还没有文章，点右上「＋ 写一篇」开始。</li>'; return; }
+    list.innerHTML = arr.map(function(p, i){
+      return '<li class="item plain">' +
+        '<div class="body">' +
+          '<div class="t">' + esc(p.title || "（无标题）") + '</div>' +
+          '<div class="m">' + esc(p.date || "") + (p.tag ? " · " + esc(p.tag) : "") + (p.minutes ? " · " + p.minutes + " min" : "") + " · " + esc(p.slug || "") + '</div>' +
+          '<div class="s">' + esc(p.summary || "") + '</div>' +
+        '</div>' +
+        '<div class="acts">' +
+          '<button data-pedit="' + esc(p.slug) + '">编辑</button>' +
+          '<button class="danger" data-pdel="' + esc(p.slug) + '">删除</button>' +
+        '</div></li>';
+    }).join("");
+  }
+
+  $("#postList").addEventListener("click", async function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    var slug;
+    if (b.dataset.pedit){
+      slug = b.dataset.pedit;
+      openPost(slug);
+    } else if (b.dataset.pdel){
+      slug = b.dataset.pdel;
+      var item = (S.posts || []).filter(function(p){ return p.slug === slug; })[0];
+      if (!item) return;
+      if (!confirm("删掉文章「" + item.title + "」？正文文件和索引会一起从仓库删除。")) return;
+      try {
+        setSt("提交中…");
+        var next = S.posts.filter(function(p){ return p.slug !== slug; });
+        var changes = [
+          { path: P.posts, text: JSON.stringify(next, null, 2) + "\n" },
+          { path: "nest/posts/" + slug + ".md", del: true }
+        ];
+        var c = await commitAll(changes, "admin: 删除文章《" + item.title + "》");
+        S.posts = next;
+        renderPosts(); loadHome();
+        toast("已删除，提交 " + c.sha.slice(0, 7) + "，2–4 分钟后生效", "ok");
+      } catch(err){ setSt("失败"); toast(err.message || String(err), "err"); }
+    }
+  });
+
+  $("#btnPostAdd").addEventListener("click", function(){ openPost(null); });
+  $("#btnPostReload").addEventListener("click", async function(){
+    S.cache.delete(P.posts);
+    S.posts = null;
+    await loadPosts();
+    toast("已重新读取");
+  });
+
+  async function openPost(slug){
+    var item = slug ? (S.posts || []).filter(function(p){ return p.slug === slug; })[0] : null;
+    S.editingPost = item ? S.posts.indexOf(item) : -1;
+    $("#postTitle").textContent = item ? "编辑文章" : "写一篇";
+    $("#po-title").value = item ? item.title : "";
+    $("#po-slug").value = item ? item.slug : "";
+    $("#po-date").value = item ? item.date : new Date().toISOString().slice(0, 10);
+    $("#po-tag").value = item ? (item.tag || "") : "随笔";
+    $("#po-min").value = item ? (item.minutes || 3) : 3;
+    $("#po-summary").value = item ? (item.summary || "") : "";
+    $("#po-body").value = "";
+    setPostMode("edit");
+    $("#postModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    if (item){
+      try {
+        var rec = await readFile("nest/" + item.file);
+        $("#po-body").value = rec.text;
+      } catch(err){ toast("正文读取失败：" + (err.message || err), "err"); }
+    }
+    setTimeout(function(){ $("#po-title").focus(); }, 40);
+  }
+
+  function setPostMode(mode){
+    S.postMode = mode;
+    var isPrev = mode === "prev";
+    $("#segEdit").classList.toggle("on", !isPrev);
+    $("#segPrev").classList.toggle("on", isPrev);
+    $("#po-preview").hidden = !isPrev;
+    $("#po-body").hidden = isPrev;
+    if (isPrev) $("#po-preview").innerHTML = mdToHtml($("#po-body").value);
+  }
+  $("#segEdit").addEventListener("click", function(){ setPostMode("edit"); });
+  $("#segPrev").addEventListener("click", function(){ setPostMode("prev"); });
+
+  function mdToHtml(src){
+    var lines = String(src).replace(/\r\n/g, "\n").split("\n");
+    var out = [], inCode = false, inList = false, buf = [];
+    function inline(t){
+      t = esc(t);
+      t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+      t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      t = t.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
+      t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      return t;
+    }
+    function flushP(){ if (buf.length){ out.push("<p>" + inline(buf.join(" ")) + "</p>"); buf = []; } }
+    function closeList(){ if (inList){ out.push("</ul>"); inList = false; } }
+    lines.forEach(function(line){
+      if (/^```/.test(line)){
+        flushP(); closeList();
+        if (!inCode){ out.push("<pre><code>"); inCode = true; }
+        else { out.push("</code></pre>"); inCode = false; }
+        return;
+      }
+      if (inCode){ out.push(esc(line)); return; }
+      if (/^\s*$/.test(line)){ flushP(); closeList(); return; }
+      var h = /^(#{1,4})\s+(.*)$/.exec(line);
+      if (h){ flushP(); closeList(); out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); return; }
+      if (/^\s*[-*]\s+/.test(line)){
+        flushP();
+        if (!inList){ out.push("<ul>"); inList = true; }
+        out.push("<li>" + inline(line.replace(/^\s*[-*]\s+/, "")) + "</li>");
+        return;
+      }
+      if (/^>\s?/.test(line)){ flushP(); closeList(); out.push("<blockquote>" + inline(line.replace(/^>\s?/, "")) + "</blockquote>"); return; }
+      buf.push(line);
+    });
+    flushP(); closeList();
+    if (inCode) out.push("</code></pre>");
+    return out.join("\n");
+  }
+
+  $("#btnPostSave").addEventListener("click", async function(){
+    var title = $("#po-title").value.trim();
+    var slug = $("#po-slug").value.trim().toLowerCase();
+    var date = $("#po-date").value;
+    var tag = $("#po-tag").value.trim();
+    var min = parseInt($("#po-min").value, 10) || 3;
+    var summary = $("#po-summary").value.trim();
+    var body = $("#po-body").value;
+
+    if (!title){ toast("标题不能空", "err"); return; }
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)){ toast("slug 只能用英文小写字母、数字和连字符", "err"); return; }
+    if (!date){ toast("选个日期", "err"); return; }
+    if (!body.trim()){ toast("正文是空的", "err"); return; }
+    if (!S.pat){ toast("先填 GitHub 令牌才能保存", "err"); return; }
+
+    var list = (S.posts || []).slice();
+    var dup = list.filter(function(p){ return p.slug === slug; })[0];
+    var idx = S.editingPost;
+    if (dup && (idx < 0 || list[idx].slug !== slug)){ toast("slug 已被另一篇占用", "err"); return; }
+
+    var oldSlug = idx >= 0 ? list[idx].slug : null;
+    var entry = {
+      slug: slug, title: title, date: date, tag: tag,
+      minutes: min, summary: summary, file: "posts/" + slug + ".md"
+    };
+    if (idx >= 0) list[idx] = entry; else list.push(entry);
+    list.sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+
+    var changes = [
+      { path: P.posts, text: JSON.stringify(list, null, 2) + "\n" },
+      { path: "nest/posts/" + slug + ".md", text: body }
+    ];
+    if (oldSlug && oldSlug !== slug) changes.push({ path: "nest/posts/" + oldSlug + ".md", del: true });
+
+    try {
+      setSt("提交中…");
+      $("#btnPostSave").disabled = true;
+      var c = await commitAll(changes, "admin: " + (idx >= 0 ? "更新" : "新增") + "文章《" + title + "》");
+      S.posts = list;
+      closeModal($("#postModal"));
+      renderPosts(); loadHome();
+      toast("已上线：" + c.sha.slice(0, 7) + "，2–4 分钟后刷新主页就能看到", "ok");
+    } catch(err){ setSt("失败"); toast("保存失败：" + (err.message || err), "err"); }
+    finally { $("#btnPostSave").disabled = false; }
+  });
+
+  /* ---------- 作品 ---------- */
+  async function loadProjects(){
+    try {
+      var rec = await readFile(P.content);
+      S.content = rec.text;
+      S.contentObj = loadContentObj(rec.text);
+      S.projects = (S.contentObj.projects || []).slice();
+      renderWorks();
+    } catch(err){ toast(err.message || String(err), "err"); }
+  }
+
+  function renderWorks(){
+    var list = $("#workList");
+    var arr = S.projects || [];
+    $("#workCnt").textContent = arr.length + " 件 · " + arr.filter(function(p){ return p.featured; }).length + " 件精选";
+    if (!arr.length){ list.innerHTML = '<li class="empty">还没有作品。</li>'; return; }
+    list.innerHTML = arr.map(function(p, i){
+      var cover = p.cover ? LIVE + "about-site/" + esc(p.cover) : "";
+      return '<li class="item">' +
+        '<div class="thumb">' + (cover ? '<img src="' + cover + '" alt="" loading="lazy" onerror="this.style.display=\'none\'" />' : "<span>NO IMG</span>") + '</div>' +
+        '<div class="body"><div class="t">' + esc(p.title || "（未命名）") + '</div>' +
+          '<div class="m">' + esc((p.en || "") + (p.category ? " / " + p.category : "") + (p.year ? " / " + p.year : "") + " · " + (p.id || "")) + '</div>' +
+          '<div class="s">' + esc(p.summary || "") + '</div></div>' +
+        '<div class="acts">' +
+          '<button data-wup="' + i + '" title="上移">↑</button><button data-wdown="' + i + '" title="下移">↓</button>' +
+          '<button data-wedit="' + i + '">编辑</button><button class="danger" data-wdel="' + i + '">删除</button>' +
+        '</div></li>';
+    }).join("");
+  }
+
+  $("#workList").addEventListener("click", async function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    var i;
+    if (b.dataset.wedit != null){ openWork(+b.dataset.wedit); return; }
+    if (b.dataset.wdel != null){
+      i = +b.dataset.wdel;
+      var p = S.projects[i];
+      if (!confirm("删掉「" + (p.title || "这件作品") + "」？保存后会从介绍页成果区消失。")) return;
+      var next = S.projects.slice();
+      next.splice(i, 1);
+      await saveProjects(next, "admin: 删除作品《" + (p.title || "") + "》");
+      return;
+    }
+    if (b.dataset.wup != null){
+      i = +b.dataset.wup;
+      if (i <= 0) return;
+      var up = S.projects.slice();
+      up.splice(i - 1, 0, up.splice(i, 1)[0]);
+      await saveProjects(up, "admin: 调整作品顺序");
+      return;
+    }
+    if (b.dataset.wdown != null){
+      i = +b.dataset.wdown;
+      if (i >= S.projects.length - 1) return;
+      var dn = S.projects.slice();
+      dn.splice(i + 1, 0, dn.splice(i, 1)[0]);
+      await saveProjects(dn, "admin: 调整作品顺序");
+    }
+  });
+
+  async function saveProjects(next, message){
+    try {
+      setSt("提交中…");
+      var src = S.content;
+      var blk = findBlock(src, "projects");
+      if (!blk) throw new Error("content.js 里找不到 projects 数组，先别自动改");
+      var out = src.slice(0, blk.start) + serProjects(next) + src.slice(blk.end);
+      var c = await commitAll([{ path: P.content, text: out }], message);
+      S.content = out;
+      S.contentObj = loadContentObj(out);
+      S.projects = (S.contentObj.projects || []).slice();
+      renderWorks(); loadHome();
+      toast("已上线：" + c.sha.slice(0, 7) + "，2–4 分钟后生效", "ok");
+    } catch(err){ setSt("失败"); toast("保存失败：" + (err.message || err), "err"); }
+  }
+
+  var WF = ["title","en","category","year","summary","description","link","highlight","tags","id","cover","accent","ink"];
+  function openWork(i){
+    S.editingWork = i;
+    var p = i < 0
+      ? { id:"work-" + Date.now().toString(36), title:"", en:"", category:"网页项目", year:String(new Date().getFullYear()),
+          featured:false, accent:"#8a8578", ink:"#16170f", cover:"", summary:"", description:"", link:"", highlight:"", tags:[] }
+      : S.projects[i];
+    $("#wkTitle").textContent = i < 0 ? "新增一件作品" : "编辑作品";
+    WF.forEach(function(k){
+      var el = $("#wk-" + k);
+      if (!el) return;
+      el.value = k === "tags" ? (p.tags || []).join(", ") : (p[k] == null ? "" : p[k]);
+    });
+    $("#wk-feat").checked = !!p.featured;
+    $("#wk-file").value = "";
+    paintCover(p.cover);
+    $("#workModal").hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ $("#wk-title").focus(); }, 40);
+  }
+
+  function paintCover(path){
+    var box = $("#wkCoverPrev");
+    if (!path){ box.innerHTML = '<span>暂无封面</span>'; return; }
+    var url = /^https?:/.test(path) ? path : LIVE + "about-site/" + path;
+    box.innerHTML = '<img src="' + esc(url) + '" alt="" onerror="this.parentNode.innerHTML=\'<span>图裂了</span>\'" />';
+  }
+  $("#wk-cover").addEventListener("input", function(){ paintCover(this.value.trim()); });
+
+  $("#btnWorkAdd").addEventListener("click", function(){ openWork(-1); });
+  $("#btnWorkReload").addEventListener("click", async function(){
+    S.cache.delete(P.content);
+    await loadProjects();
+    toast("已重新读取");
+  });
+
+  $("#btnWorkSave").addEventListener("click", async function(){
+    var i = S.editingWork;
+    var p = i < 0 ? { id:"", title:"", en:"", category:"", year:"", featured:false, accent:"#8a8578", ink:"#16170f",
+                      cover:"", summary:"", description:"", problem:"", approach:"", outcome:"", cut:"", learned:"",
+                      shots:[], role:"个人项目 · 独立完成", deliverables:[], tags:[], link:"", highlight:"" }
+                  : Object.assign({}, S.projects[i]);
+    WF.forEach(function(k){
+      var v = $("#wk-" + k).value.trim();
+      if (k === "tags"){
+        p.tags = v ? v.split(/[,，、]/).map(function(x){ return x.trim(); }).filter(Boolean) : [];
+      } else p[k] = v;
+    });
+    p.featured = $("#wk-feat").checked;
+    if (!p.title){ toast("标题不能空", "err"); return; }
+    if (!/^[a-z0-9-]+$/.test(p.id)){ toast("id 只能用英文小写、数字和连字符", "err"); return; }
+
+    var next = (S.projects || []).slice();
+    if (i < 0) next.push(p); else next[i] = p;
+    await saveProjects(next, "admin: " + (i < 0 ? "新增" : "更新") + "作品《" + p.title + "》");
+    closeModal($("#workModal"));
+  });
+
+  $("#wk-file").addEventListener("change", async function(){
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (!S.pat){ toast("先填令牌才能传图", "err"); this.value = ""; return; }
+    var id = ($("#wk-id").value.trim() || "work");
+    if (!/^[a-z0-9-]+$/.test(id)){ toast("先把 id 改成英文小写再传图", "err"); this.value = ""; return; }
+    try {
+      setSt("上传封面…");
+      var dataUrl = await compressImage(f, 1200, 0.84);
+      var path = "nest/about-site/assets/img/cover-" + id + ".jpg";
+      var c = await commitAll([{ path: path, base64: dataUrl.split(",")[1] }], "admin: 上传封面 cover-" + id + ".jpg");
+      $("#wk-cover").value = "assets/img/cover-" + id + ".jpg";
+      paintCover($("#wk-cover").value);
+      toast("封面已上传（" + c.sha.slice(0, 7) + "）", "ok");
+    } catch(err){ setSt("失败"); toast("封面失败：" + (err.message || err), "err"); }
+  });
+
+  function compressImage(file, maxW, quality){
+    return new Promise(function(resolve, reject){
+      if (/svg/i.test(file.type)){ reject(new Error("SVG 不用压缩，直接填路径即可")); return; }
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        URL.revokeObjectURL(url);
+        var W = Math.min(maxW, img.width), H = Math.round(img.height * W / img.width);
+        var c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#efeade"; ctx.fillRect(0, 0, W, H);
+        ctx.drawImage(img, 0, 0, W, H);
+        resolve(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("这张图读不出来")); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- 资料 ---------- */
+  async function loadProfile(){
+    try {
+      var rec = await readFile(P.content);
+      S.content = rec.text;
+      var obj = loadContentObj(rec.text);
+      S.contentObj = obj;
+      var p = obj.profile || {};
+      $("#pf-name").value = p.name || "";
+      $("#pf-nameEn").value = p.nameEn || "";
+      $("#pf-role").value = p.role || "";
+      $("#pf-roleShort").value = p.roleShort || "";
+      $("#pf-school").value = p.school || "";
+      $("#pf-location").value = p.location || "";
+      $("#pf-availability").value = p.availability || "";
+      $("#pf-status").value = p.status || "";
+      $("#pf-tag0").value = (p.tagline && p.tagline[0]) || "";
+      $("#pf-tag1").value = (p.tagline && p.tagline[1]) || "";
+      $("#pf-intro").value = p.intro || "";
+      $("#pf-email").value = p.email || "";
+      $("#pf-avatar").value = p.avatar || "";
+      renderSocials(p.socials || []);
+
+      var intro = await readFile(P.intro);
+      S.intro = intro.text;
+      $("#bioText").value = readBio(intro.text).join("\n\n");
+    } catch(err){ toast(err.message || String(err), "err"); }
+  }
+
+  function renderSocials(list){
+    var box = $("#socialBox");
+    box.innerHTML = "";
+    list.forEach(function(s, i){
+      var row = document.createElement("div");
+      row.className = "social-row";
+      row.innerHTML =
+        '<input type="text" data-s="label" value="' + esc(s.label || "") + '" placeholder="平台" />' +
+        '<input type="text" data-s="handle" value="' + esc(s.handle || "") + '" placeholder="账号" />' +
+        '<input type="text" data-s="url" value="' + esc(s.url || "") + '" placeholder="https://…" />' +
+        '<button class="danger" data-sdel="' + i + '">删</button>';
+      box.appendChild(row);
+    });
+    if (!list.length){ box.innerHTML = '<div class="empty">还没有社交账号</div>'; }
+  }
+
+  function readSocials(){
+    var out = [], i, inputs;
+    $$("#socialBox .social-row").forEach(function(row){
+      var o = {};
+      row.querySelectorAll("input").forEach(function(inp){ o[inp.dataset.s] = inp.value.trim(); });
+      if (o.label || o.url) out.push(o);
+    });
+    return out;
+  }
+
+  $("#btnSocialAdd").addEventListener("click", function(){
+    var cur = readSocials();
+    cur.push({ label:"", handle:"", url:"" });
+    renderSocials(cur);
+  });
+  $("#socialBox").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sdel]");
+    if (!b) return;
+    var cur = readSocials();
+    cur.splice(+b.dataset.sdel, 1);
+    renderSocials(cur);
+  });
+
+  /* ---------- 介绍页正文 ---------- */
+  function readBio(src){
+    var start = src.indexOf('<div class="about__bio">');
+    if (start < 0) return [];
+    var inner = start + '<div class="about__bio">'.length;
+    var end = src.indexOf("</div>", inner);
+    if (end < 0) return [];
+    var chunk = src.slice(inner, end);
+    var out = [];
+    var re = /<p>([\s\S]*?)<\/p>/g, m;
+    while ((m = re.exec(chunk))) out.push(m[1].replace(/<[^>]+>/g, "").trim());
+    return out;
+  }
+
+  $("#btnProfileSave").addEventListener("click", async function(){
+    if (!S.pat){ toast("先填令牌才能保存", "err"); return; }
+    var p = {
+      name: $("#pf-name").value.trim(),
+      nameEn: $("#pf-nameEn").value.trim(),
+      role: $("#pf-role").value.trim(),
+      roleShort: $("#pf-roleShort").value.trim(),
+      school: $("#pf-school").value.trim(),
+      location: $("#pf-location").value.trim(),
+      availability: $("#pf-availability").value.trim(),
+      status: $("#pf-status").value.trim(),
+      tagline: [$("#pf-tag0").value.trim(), $("#pf-tag1").value.trim()],
+      intro: $("#pf-intro").value.trim(),
+      email: $("#pf-email").value.trim(),
+      avatar: $("#pf-avatar").value.trim(),
+      socials: readSocials()
+    };
+    if (!p.name){ toast("姓名不能空", "err"); return; }
+    try {
+      setSt("提交中…");
+      var src = S.content;
+      var blk = findBlock(src, "profile");
+      if (!blk) throw new Error("content.js 里找不到 profile 块");
+      var out = src.slice(0, blk.start) + serProfile(p) + src.slice(blk.end);
+      var c = await commitAll([{ path: P.content, text: out }], "admin: 更新个人资料");
+      S.content = out;
+      S.contentObj = loadContentObj(out);
+      toast("资料已上线：" + c.sha.slice(0, 7), "ok");
+      loadHome();
+    } catch(err){ setSt("失败"); toast("保存失败：" + (err.message || err), "err"); }
+  });
+
+  $("#btnBioSave").addEventListener("click", async function(){
+    if (!S.pat){ toast("先填令牌才能保存", "err"); return; }
+    var paras = $("#bioText").value.split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+    if (!paras.length){ toast("正文是空的", "err"); return; }
+    var out;
+    try { out = buildIntroNext(S.intro, paras); }
+    catch(err){ toast(err.message, "err"); return; }
+    try {
+      setSt("提交中…");
+      var c = await commitAll([{ path: P.intro, text: out }], "admin: 更新介绍页正文（" + paras.length + " 段）");
+      S.intro = out;
+      toast("正文已上线：" + c.sha.slice(0, 7) + "（" + paras.length + " 段）", "ok");
+    } catch(err){ setSt("失败"); toast("保存失败：" + (err.message || err), "err"); }
+  });
+
+  /* ---------- 主页文案 ---------- */
+  async function loadCopy(){
+    try {
+      var rec = await readFile(P.home);
+      S.home = rec.text;
+      var src = rec.text;
+      var aboutIdx = src.indexOf('id="about"');
+      if (aboutIdx < 0) throw new Error("主页里找不到关于区块");
+
+      var mt = /<p class="about__text">([\s\S]*?)<\/p>/.exec(src.slice(aboutIdx));
+      $("#cp-about").value = mt ? mt[1].trim() : "";
+
+      var tagsM = /<div class="tags">([\s\S]*?)<\/div>/.exec(src.slice(aboutIdx));
+      var tagList = [];
+      if (tagsM){
+        var re = /<span>([\s\S]*?)<\/span>/g, mm;
+        while ((mm = re.exec(tagsM[1]))) tagList.push(mm[1]);
+      }
+      $("#cp-tags").value = tagList.join(", ");
+
+      var rows = [], re2 = /<a class="linkrow" href="([^"]*)"([^>]*)><span>([\s\S]*?)<\/span><em>([\s\S]*?)<\/em><\/a>/g, m2;
+      var rightIdx = src.indexOf('class="about__right"');
+      if (rightIdx > 0){
+        var sub = src.slice(rightIdx, rightIdx + 1200);
+        while ((m2 = re2.exec(sub))) rows.push({ url: m2[1], label: m2[3], text: m2[4] });
+      }
+      [0,1,2].forEach(function(i){
+        var r = rows[i] || { label:"", text:"", url:"" };
+        $("#cp-l" + (i+1) + "n").value = r.label;
+        $("#cp-l" + (i+1) + "v").value = r.text;
+        $("#cp-l" + (i+1) + "u").value = r.url;
+      });
+
+      var fm = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(src);
+      var spans = [];
+      if (fm){
+        var re3 = /<span>([\s\S]*?)<\/span>/g, m3;
+        while ((m3 = re3.exec(fm[1]))) spans.push(m3[1]);
+      }
+      $("#cp-f1").value = spans[0] || "";
+      $("#cp-f2").value = spans[1] || "";
+    } catch(err){ toast(err.message || String(err), "err"); }
+  }
+
+  function buildHomeNext(src, d){
+    if (!src) throw new Error("还没读到主页源码");
+    if (!d.about) throw new Error("关于那段话不能空");
+
+    var m = /<p class="about__text">([\s\S]*?)<\/p>/.exec(src);
+    if (!m) throw new Error("找不到 about__text 段落");
+    var next = src.slice(0, m.index) + '<p class="about__text">' + esc(d.about) + "</p>" + src.slice(m.index + m[0].length);
+
+    var tm = /<div class="tags">([\s\S]*?)<\/div>/.exec(next);
+    if (!tm) throw new Error("找不到 tags 区块");
+    if (d.tags && d.tags.length){
+      var tagHtml = "\n          " + d.tags.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + "\n        ";
+      next = next.slice(0, tm.index) + '<div class="tags">' + tagHtml + "</div>" + next.slice(tm.index + tm[0].length);
+    }
+
+    var rIdx = next.indexOf('class="about__right"');
+    if (rIdx < 0) throw new Error("找不到 about__right 区块");
+    var blockStart = next.lastIndexOf("<div", rIdx);
+    var closeIdx = next.indexOf("</div>", blockStart);
+    if (blockStart < 0 || closeIdx < 0) throw new Error("about__right 结构异常");
+    var rowsHtml = "\n";
+    (d.links || []).forEach(function(r){
+      if (!r.label && !r.text && !r.url) return;
+      rowsHtml += '        <a class="linkrow" href="' + esc(r.url) + '" target="_blank" rel="noopener"><span>' + esc(r.label) + "</span><em>" + esc(r.text) + "</em></a>\n";
+    });
+    rowsHtml += "      ";
+    next = next.slice(0, blockStart) + '<div class="about__right">' + rowsHtml + "</div>" + next.slice(closeIdx + 6);
+
+    var fm = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(next);
+    if (!fm) throw new Error("找不到页脚");
+    var fHtml = "\n      <span>" + esc(d.f1) + "</span>\n      <span>" + esc(d.f2) + "</span>\n    ";
+    next = next.slice(0, fm.index) + '<footer class="foot">' + fHtml + "</footer>" + next.slice(fm.index + fm[0].length);
+    return next;
+  }
+
+  function buildIntroNext(src, paras){
+    var start = src.indexOf('<div class="about__bio">');
+    if (start < 0) throw new Error("介绍页里找不到 about__bio 容器");
+    var inner = start + '<div class="about__bio">'.length;
+    var end = src.indexOf("</div>", inner);
+    if (end < 0) throw new Error("about__bio 没闭合");
+    var chunk = src.slice(inner, end);
+    var m = /\n(\s*)<p>/.exec(chunk);
+    var ind = m ? m[1] : "              ";
+    var body = "\n" + paras.map(function(t){ return ind + "<p>" + esc(t) + "</p>"; }).join("\n") + "\n" + ind.slice(0, Math.max(0, ind.length - 2));
+    return src.slice(0, inner) + body + src.slice(end);
+  }
+
+  $("#btnCopySave").addEventListener("click", async function(){
+    if (!S.pat){ toast("先填令牌才能保存", "err"); return; }
+    var d = {
+      about: $("#cp-about").value.trim(),
+      tags: $("#cp-tags").value.split(/[,，、]/).map(function(s){ return s.trim(); }).filter(Boolean),
+      links: [1,2,3].map(function(i){
+        return { label: $("#cp-l" + i + "n").value.trim(), text: $("#cp-l" + i + "v").value.trim(), url: $("#cp-l" + i + "u").value.trim() };
+      }),
+      f1: $("#cp-f1").value.trim(),
+      f2: $("#cp-f2").value.trim()
+    };
+    var next;
+    try { next = buildHomeNext(S.home, d); }
+    catch(err){ toast(err.message, "err"); return; }
+
+    try {
+      setSt("提交中…");
+      var c = await commitAll([{ path: P.home, text: next }], "admin: 更新主页关于与页脚文案");
+      S.home = next;
+      toast("主页文案已上线：" + c.sha.slice(0, 7), "ok");
+    } catch(err){ setSt("失败"); toast("保存失败：" + (err.message || err), "err"); }
+  });
+
+  /* ---------- 图片素材 ---------- */
+  async function loadMedia(){
+    try {
+      var tree = await gh("GET", "/git/trees/" + CFG.branch + "?recursive=1");
+      var imgs = (tree.tree || []).filter(function(t){
+        return t.type === "blob" && /\.(jpe?g|png|webp|svg|gif)$/i.test(t.path) &&
+          (t.path.indexOf("nest/assets/img/") === 0 || t.path.indexOf("nest/about-site/assets/img/") === 0);
+      }).slice(0, 60);
+      $("#imgGrid").innerHTML = imgs.length ? imgs.map(function(t){
+        var rel = t.path.replace(/^nest\//, "");
+        var url = LIVE + rel;
+        return '<figure><img src="' + esc(url) + '" alt="" loading="lazy" onerror="this.style.opacity=.25" />' +
+          '<figcaption data-copy="' + esc(rel) + '" title="点一下复制路径">' + esc(t.path.split("/").pop()) + "<br>" + Math.round(t.size / 1024) + " KB</figcaption></figure>";
+      }).join("") : '<div class="empty">没找到图片</div>';
+    } catch(err){ toast(err.message || String(err), "err"); }
+  }
+
+  $("#imgGrid").addEventListener("click", function(e){
+    var cap = e.target.closest("[data-copy]");
+    if (!cap) return;
+    var text = cap.dataset.copy;
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ toast("已复制：" + text, "ok"); }, function(){ toast(text); });
+    else toast(text);
+  });
+
+  $("#btnUpload").addEventListener("click", async function(){
+    var f = $("#md-file").files && $("#md-file").files[0];
+    if (!f){ toast("先选一张图", "err"); return; }
+    if (!S.pat){ toast("先填令牌才能上传", "err"); return; }
+    var dir = $("#md-dir").value;
+    var name = ($("#md-name").value.trim() || ("img-" + Date.now().toString(36))).toLowerCase().replace(/[^a-z0-9-]/g, "-");
+    var isPng = /png$/i.test(f.type) && f.size < 700 * 1024;
+    var ext = isPng ? "png" : "jpg";
+    var path = dir + name + "." + ext;
+    try {
+      setSt("上传中…");
+      $("#btnUpload").disabled = true;
+      var dataUrl = await compressImage(f, 1600, 0.86);
+      var b64 = dataUrl.split(",")[1];
+      if (isPng){ b64 = await toPngB64(f); }
+      var c = await commitAll([{ path: path, base64: b64 }], "admin: 上传图片 " + path.split("/").pop());
+      $("#md-tip").textContent = "已上传：" + path;
+      toast("已上传 " + path + "（" + c.sha.slice(0, 7) + "）", "ok");
+      S.cache.delete(path);
+      loadMedia();
+    } catch(err){ setSt("失败"); toast("上传失败：" + (err.message || err), "err"); }
+    finally { $("#btnUpload").disabled = false; }
+  });
+
+  function toPngB64(file){
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ resolve(String(r.result).split(",")[1]); };
+      r.onerror = function(){ reject(new Error("读取文件失败")); };
+      r.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- 令牌与启动 ---------- */
+  function openKey(){
+    $("#keyInput").value = S.pat || "";
+    $("#keyModal").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+  $("#btnKey").addEventListener("click", openKey);
+
+  $("#btnKeySave").addEventListener("click", function(){
+    var v = $("#keyInput").value.trim();
+    if (!v){ toast("先把令牌粘进来", "err"); return; }
+    S.pat = v;
+    try { localStorage.setItem(KEY_STORE, v); } catch(e){}
+    closeModal($("#keyModal"));
+    S.cache.clear();
+    S.posts = null;
+    loadHome().then(function(){
+      if (S.pat) toast("已连接，现在可以保存了", "ok");
+      if (S.tab !== "home") showTab(S.tab);
+    });
+  });
+
+  $("#btnKeyClear").addEventListener("click", function(){
+    try { localStorage.removeItem(KEY_STORE); } catch(e){}
+    S.pat = "";
+    $("#keyInput").value = "";
+    closeModal($("#keyModal"));
+    S.cache.clear();
+    loadHome();
+    toast("这台机器上的令牌已删除");
+  });
+
+  function closeModal(el){
+    el.hidden = true;
+    document.body.style.overflow = "";
+  }
+  $$(".modal").forEach(function(m){
+    m.addEventListener("click", function(e){
+      if (e.target.hasAttribute("data-close") || e.target.classList.contains("modal__mask")) closeModal(m);
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape") return;
+    $$(".modal").forEach(function(m){ if (!m.hidden) closeModal(m); });
+  });
+
+  $("#btnRefresh").addEventListener("click", function(){
+    S.cache.clear();
+    S.posts = null;
+    loadHome();
+    toast("正在重新读取");
+  });
+  $("#btnOpenHome").addEventListener("click", function(){ window.open(LIVE, "_blank"); });
+  $("#btnOpenIntro").addEventListener("click", function(){ window.open(LIVE + "about-site/index.html", "_blank"); });
+
+  var saved = "";
+  try { saved = localStorage.getItem(KEY_STORE) || localStorage.getItem("nest.admin.pat.v1") || ""; } catch(e){}
+  if (saved){ S.pat = saved; try { localStorage.setItem(KEY_STORE, saved); } catch(e){} }
+
+  loadHome().then(function(){
+    if (/[?&]selftest=1/.test(location.search)) selfTest();
+  });
+
+  /* ---------- 自检（只读，不写仓库） ---------- */
+  async function selfTest(){
+    var out = { ok:true, err:"", steps:{} };
+    try {
+      // 文章
+      var posts = JSON.parse((await readFile(P.posts)).text);
+      out.steps.posts = { count: posts.length, first: posts[0] && posts[0].slug };
+      out.steps.postsJsonOk = (JSON.stringify(posts, null, 2) + "\n").length > 0;
+
+      // content.js 四大块
+      var cs = (await readFile(P.content)).text;
+      var obj = loadContentObj(cs);
+      out.steps.projects = (obj.projects || []).length;
+
+      var pb = findBlock(cs, "profile");
+      if (!pb) throw new Error("profile 块定位失败");
+      var prof = Object.assign({}, obj.profile, { tagline: obj.profile.tagline || ["", ""] });
+      var profOut = cs.slice(0, pb.start) + serProfile(prof) + cs.slice(pb.end);
+      var obj2 = loadContentObj(profOut);
+      out.steps.profileRoundtrip =
+        obj2.profile.name === obj.profile.name &&
+        obj2.profile.email === obj.profile.email &&
+        (obj2.profile.socials || []).length === (obj.profile.socials || []).length;
+      out.steps.profileBlockStart = pb.start;
+
+      var wb = findBlock(cs, "projects");
+      if (!wb) throw new Error("projects 块定位失败");
+      var pOut = cs.slice(0, wb.start) + serProjects(obj.projects) + cs.slice(wb.end);
+      var obj3 = loadContentObj(pOut);
+      out.steps.projectsRoundtrip = (obj3.projects || []).length === (obj.projects || []).length;
+
+      // 主页文案解析
+      var hs = (await readFile(P.home)).text;
+      var aboutIdx = hs.indexOf('id="about"');
+      var mt = /<p class="about__text">([\s\S]*?)<\/p>/.exec(hs.slice(aboutIdx));
+      out.steps.homeAbout = mt ? mt[1].trim().slice(0, 12) : null;
+      var rows = 0, re2 = /<a class="linkrow" href="([^"]*)"/g, m2;
+      var rIdx = hs.indexOf('class="about__right"');
+      while ((m2 = re2.exec(hs.slice(rIdx, rIdx + 1200)))) rows++;
+      out.steps.homeLinks = rows;
+      var fm = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(hs);
+      out.steps.homeFooter = fm ? (fm[1].match(/<span>/g) || []).length : 0;
+
+      // 介绍页正文
+      var is = (await readFile(P.intro)).text;
+      var bio = readBio(is);
+      out.steps.bioParas = bio.length;
+      out.steps.bioFirst = bio[0] ? bio[0].slice(0, 10) : null;
+
+      // 提交负载干跑（不 POST）
+      var changes = [{ path: P.home, text: hs }, { path: P.posts, text: JSON.stringify(posts, null, 2) + "\n" }];
+      out.steps.dryRunEntries = changes.map(function(c){ return c.path + ":" + enc64(c.text).length; }).join(",");
+
+      // 各面板真实渲染一遍（只读）
+      await loadPosts();
+      out.steps.postRows = document.querySelectorAll("#postList .item").length;
+      await openPost(posts[0].slug);
+      out.steps.postBodyLen = $("#po-body").value.length;
+      out.steps.postPreviewLen = mdToHtml($("#po-body").value).length;
+      closeModal($("#postModal"));
+
+      await loadProjects();
+      out.steps.workRows = document.querySelectorAll("#workList .item").length;
+      openWork(0);
+      out.steps.workFormTitle = $("#wk-title").value;
+      closeModal($("#workModal"));
+
+      await loadCopy();
+      out.steps.copyAboutLen = $("#cp-about").value.length;
+      out.steps.copyLink1 = $("#cp-l1n").value + "/" + $("#cp-l1v").value;
+      out.steps.copyFooter1 = $("#cp-f1").value.slice(0, 10);
+
+      // 主页文案：干跑一次改写并回读
+      var hn = buildHomeNext(hs, {
+        about: "自检文案 A&B <tag>",
+        tags: ["数字经济", "SQL / Python", "Vibe Coding", "信息可视化", "排版与字体"],
+        links: [
+          { label:"作品集", text:"byuyan.github.io", url:"https://byuyan.github.io/" },
+          { label:"GitHub", text:"@byuyan", url:"https://github.com/byuyan" },
+          { label:"邮箱", text:"byuyan@qq.com", url:"mailto:byuyan@qq.com" }
+        ],
+        f1: "© 2026 郑宇彬 · 这间小窝为自己而建",
+        f2: "武汉 · 23:00 之后属于夜里"
+      });
+      var rIdx2 = hn.indexOf('class="about__right"'), lc = 0, re5 = /<a class="linkrow" href="/g, m5;
+      while ((m5 = re5.exec(hn.slice(rIdx2, rIdx2 + 1500)))) lc++;
+      var fm2 = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(hn);
+      out.steps.copyRoundtrip = {
+        aboutOk: hn.indexOf('<p class="about__text">自检文案 A&amp;B &lt;tag&gt;</p>') > 0,
+        tags: (hn.match(/<span>(数字经济|SQL \/ Python|Vibe Coding|信息可视化|排版与字体)<\/span>/g) || []).length,
+        links: lc,
+        footer: fm2 ? (fm2[1].match(/<span>/g) || []).length : 0,
+        divBalanced: (hn.match(/<div\b/g) || []).length === (hn.match(/<\/div>/g) || []).length,
+        lenDelta: hn.length - hs.length
+      };
+
+      await loadProfile();
+      out.steps.profileName = $("#pf-name").value;
+      out.steps.profileSocials = document.querySelectorAll("#socialBox .social-row").length;
+      out.steps.bioTextLen = $("#bioText").value.length;
+
+      // 介绍页正文：干跑一次改写并回读
+      var inN = buildIntroNext(is, ["第一段", "第二段", "第三段"]);
+      var bio2 = readBio(inN);
+      out.steps.bioRoundtrip = {
+        paras: bio2.length,
+        first: bio2[0],
+        third: bio2[2],
+        divBalanced: (inN.match(/<div\b/g) || []).length === (inN.match(/<\/div>/g) || []).length,
+        lenDelta: inN.length - is.length
+      };
+
+      await loadMedia();
+      out.steps.imgCount = document.querySelectorAll("#imgGrid figure").length;
+    } catch(e){
+      out.ok = false;
+      out.err = String(e && e.message || e);
+    }
+    var d = document.createElement("div");
+    d.className = "selftest";
+    d.setAttribute("data-ok", out.ok ? "1" : "0");
+    d.textContent = "SELFTEST " + JSON.stringify(out);
+    document.body.appendChild(d);
+  }
+
+})();
+</script>
+</body>
+</html>
