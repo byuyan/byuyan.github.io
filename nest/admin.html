@@ -134,9 +134,65 @@
     .social-row{grid-template-columns:1fr;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
     .tabs{top:auto;position:static}
   }
+
+/* ================= 登录门禁 ================= */
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;
+  background:radial-gradient(120% 120% at 50% 0%,#fbf8f1 0%,#f0ebdf 55%,#e7e1d2 100%)}
+.gate[hidden]{display:none}
+.gate::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(22,23,15,.05) 1px,transparent 1px);background-size:22px 22px}
+.gate__card{position:relative;width:min(400px,100%);background:var(--paper-2);border:1px solid var(--line);
+  border-radius:20px;padding:26px 26px 20px;box-shadow:0 30px 70px -40px rgba(22,23,15,.65)}
+.gate__brand{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
+.gate__brand em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-left:8px;vertical-align:2px}
+.gate__desc{margin:6px 0 0;font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.gate__tabs{display:flex;gap:16px;margin:16px 0 0;border-bottom:1px solid var(--line);padding-bottom:9px}
+.gate__tabs button{border:none;background:none;padding:0;font-size:12px;color:var(--ink-3);letter-spacing:.04em}
+.gate__tabs button.on{color:var(--ink)}
+.gate__tabs button:hover{background:none;color:var(--ink)}
+.gate__submit{width:100%;margin-top:16px;padding:10px 14px}
+.gate__keep{display:flex;align-items:center;gap:7px;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.gate__keep input{width:auto}
+.gate__msg{min-height:17px;margin:10px 0 0;font-size:12px;color:var(--danger);line-height:1.5}
+.gate__msg.ok{color:var(--ok)}
+.gate__hint{margin:14px 0 0;font-size:11.5px;line-height:1.75;color:var(--ink-2);border-top:1px solid var(--line);padding-top:11px}
+.gate__hint b{font-family:var(--mono);font-weight:600;background:rgba(22,23,15,.07);padding:1px 5px;border-radius:4px;letter-spacing:.02em}
+.gate__hint--dim{color:var(--ink-3);border-top:none;padding-top:0;margin-top:5px}
+.gate.is-shake .gate__card{animation:gateShake .34s}
+@keyframes gateShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* ================= 演示账号 ================= */
+.demo-banner{max-width:1000px;margin:0 auto 14px;background:rgba(168,129,63,.11);border:1px solid rgba(168,129,63,.32);
+  color:#6f5622;font-size:12px;line-height:1.7;padding:9px 13px;border-radius:10px}
+body.is-demo #btnKey,body.is-demo #btnPostSave,body.is-demo #btnWorkSave,body.is-demo #btnProfileSave,
+body.is-demo #btnBioSave,body.is-demo #btnCopySave,body.is-demo #btnUpload,
+body.is-demo #wk-file,body.is-demo #md-file{display:none !important}
+body.is-demo #btnPostAdd,body.is-demo #btnWorkAdd,body.is-demo #btnSocialAdd,
+body.is-demo .item .acts{display:none !important}
 </style>
 </head>
 <body>
+
+<div class="gate" id="gate" hidden data-mode="login">
+  <div class="gate__card">
+    <div class="gate__brand">小窝<em>ADMIN</em></div>
+    <p class="gate__desc">内容后台 · 只有拿到密码的人才进得来</p>
+    <div class="gate__tabs" id="gateTabs">
+      <button type="button" data-gtab="login" class="on">登录</button>
+      <button type="button" data-gtab="pw">改本机密码</button>
+    </div>
+    <form id="gateForm" autocomplete="off" novalidate>
+      <label class="f"><span>账号</span><input type="text" id="gUser" autocapitalize="off" spellcheck="false" placeholder="byuyan" /></label>
+      <label class="f"><span>密码</span><input type="password" id="gPass" placeholder="••••••••" /></label>
+      <label class="f" id="gNewWrap" hidden><span>新密码（至少 6 位）</span><input type="password" id="gNew" /></label>
+      <label class="gate__keep"><input type="checkbox" id="gKeep" /> 记住这台机器 30 天</label>
+      <button class="primary gate__submit" type="submit" id="gSubmit">进入后台</button>
+      <p class="gate__msg" id="gMsg"></p>
+    </form>
+    <p class="gate__hint">想先看看？演示账号 <b>demo</b> / <b>demo2026</b>　只读，六个模块都能翻，不能保存。</p>
+    <p class="gate__hint gate__hint--dim">这是静态页上的轻量门禁：挡的是顺手点进来的人。真正决定能不能改网站的，是登录之后那枚 GitHub 令牌。</p>
+  </div>
+</div>
+
 
 <header class="top">
   <a class="brand" href="../index.html">小窝<em>ADMIN</em></a>
@@ -144,6 +200,7 @@
   <div class="sp">
     <a href="../index.html" style="font-size:12px;color:var(--ink-3);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px">看主页</a>
     <button id="btnKey" class="ghost" style="font-size:12px;padding:6px 11px">令牌</button>
+    <button id="btnOut" class="ghost" style="font-size:12px;padding:6px 11px">退出</button>
   </div>
 </header>
 
@@ -157,6 +214,7 @@
 </nav>
 
 <main>
+  <div class="demo-banner" id="demoBanner" hidden></div>
 
   <!-- ============ 概览 ============ -->
   <section class="panel" data-panel="home">
@@ -490,7 +548,13 @@
           var m = (data && data.message) ? data.message : ("HTTP " + res.status);
           if (res.status === 401) m = "令牌无效或过期（401）";
           if (res.status === 404) m = "找不到文件，或令牌没有这个仓库的 Contents 权限（404）";
-          if (res.status === 403) m = "权限不足或被限流（403）：" + m;
+          if (res.status === 403){
+            var reset = res.headers.get("x-ratelimit-reset");
+            var mins = reset ? Math.max(1, Math.round((+reset * 1000 - Date.now()) / 60000)) : null;
+            m = S.pat
+              ? "令牌权限不够（403）：" + m
+              : "GitHub 只读额度用完了（匿名每小时 60 次）" + (mins ? "，约 " + mins + " 分钟后恢复" : "") + "。填一枚令牌就能解除限制。";
+          }
           if (res.status === 409) m = "文件在别处刚被改过（409），点「重新读取」再来一次";
           if (res.status === 422) m = "提交被拒绝（422）：" + m;
           throw new Error(m);
@@ -500,8 +564,37 @@
     });
   }
 
+  var FCACHE_PREFIX = "nest.admin.fcache.v1:";
+  var FCACHE_TTL = 5 * 60 * 1000;
+
+  function forget(path){
+    S.cache.delete(path);
+    try { sessionStorage.removeItem(FCACHE_PREFIX + path); } catch(e){}
+  }
+  function forgetAll(){
+    S.cache = new Map();
+    try {
+      var keys = [];
+      for (var i = 0; i < sessionStorage.length; i++){
+        var k = sessionStorage.key(i);
+        if (k && k.indexOf(FCACHE_PREFIX) === 0) keys.push(k);
+      }
+      keys.forEach(function(k){ sessionStorage.removeItem(k); });
+    } catch(e){}
+  }
+
   async function readFile(path){
     if (S.cache.has(path)) return S.cache.get(path);
+    try {
+      var raw = sessionStorage.getItem(FCACHE_PREFIX + path);
+      if (raw){
+        var c = JSON.parse(raw);
+        if (c && c.exp > Date.now() && typeof c.text === "string"){
+          S.cache.set(path, { sha: c.sha, text: c.text });
+          return S.cache.get(path);
+        }
+      }
+    } catch(e){}
     var data = await gh("GET", "/contents/" + path + "?ref=" + CFG.branch);
     var text;
     if (data.content && data.encoding === "base64") text = dec64(data.content);
@@ -509,10 +602,14 @@
     else text = "";
     var rec = { sha: data.sha, text: text };
     S.cache.set(path, rec);
+    try {
+      sessionStorage.setItem(FCACHE_PREFIX + path, JSON.stringify({ sha: data.sha, text: text, exp: Date.now() + FCACHE_TTL }));
+    } catch(e){}
     return rec;
   }
 
   async function commitAll(changes, message){
+    if (window.__adminRole === "demo") throw new Error("演示账号是只读的，不能保存");
     if (!S.pat) throw new Error("还没有填 GitHub 令牌，无法写入");
     var refRes = await gh("GET", "/git/ref/heads/" + CFG.branch);
     var head = refRes.object.sha;
@@ -530,7 +627,7 @@
     var tree = await gh("POST", "/git/trees", { base_tree: baseTree, tree: entries });
     var cmt = await gh("POST", "/git/commits", { message: message, tree: tree.sha, parents: [head] });
     await gh("PATCH", "/git/refs/heads/" + CFG.branch, { sha: cmt.sha, force: false });
-    changes.forEach(function(c){ S.cache.delete(c.path); });
+    changes.forEach(function(c){ forget(c.path); });
     return cmt;
   }
 
@@ -620,7 +717,7 @@
   /* ---------- 概览 ---------- */
   async function loadHome(){
     try {
-      setSt(S.pat ? "已连接 · 可写" : "只读（未填令牌）", S.pat ? "on" : "ro");
+      setSt(window.__adminRole === "demo" ? "演示 · 只读" : (S.pat ? "已连接 · 可写" : "只读（未填令牌）"), (window.__adminRole === "demo" || !S.pat) ? "ro" : "on");
       var postsRec = await readFile(P.posts);
       var posts = JSON.parse(postsRec.text);
       var contentRec = await readFile(P.content);
@@ -706,7 +803,7 @@
 
   $("#btnPostAdd").addEventListener("click", function(){ openPost(null); });
   $("#btnPostReload").addEventListener("click", async function(){
-    S.cache.delete(P.posts);
+    forget(P.posts);
     S.posts = null;
     await loadPosts();
     toast("已重新读取");
@@ -939,7 +1036,7 @@
 
   $("#btnWorkAdd").addEventListener("click", function(){ openWork(-1); });
   $("#btnWorkReload").addEventListener("click", async function(){
-    S.cache.delete(P.content);
+    forget(P.content);
     await loadProjects();
     toast("已重新读取");
   });
@@ -1289,7 +1386,7 @@
       var c = await commitAll([{ path: path, base64: b64 }], "admin: 上传图片 " + path.split("/").pop());
       $("#md-tip").textContent = "已上传：" + path;
       toast("已上传 " + path + "（" + c.sha.slice(0, 7) + "）", "ok");
-      S.cache.delete(path);
+      forget(path);
       loadMedia();
     } catch(err){ setSt("失败"); toast("上传失败：" + (err.message || err), "err"); }
     finally { $("#btnUpload").disabled = false; }
@@ -1306,6 +1403,7 @@
 
   /* ---------- 令牌与启动 ---------- */
   function openKey(){
+    if (window.__adminRole === "demo"){ toast("演示账号不能填令牌", "err"); return; }
     $("#keyInput").value = S.pat || "";
     $("#keyModal").hidden = false;
     document.body.style.overflow = "hidden";
@@ -1318,7 +1416,7 @@
     S.pat = v;
     try { localStorage.setItem(KEY_STORE, v); } catch(e){}
     closeModal($("#keyModal"));
-    S.cache.clear();
+    forgetAll();
     S.posts = null;
     loadHome().then(function(){
       if (S.pat) toast("已连接，现在可以保存了", "ok");
@@ -1331,7 +1429,7 @@
     S.pat = "";
     $("#keyInput").value = "";
     closeModal($("#keyModal"));
-    S.cache.clear();
+    forgetAll();
     loadHome();
     toast("这台机器上的令牌已删除");
   });
@@ -1351,7 +1449,7 @@
   });
 
   $("#btnRefresh").addEventListener("click", function(){
-    S.cache.clear();
+    forgetAll();
     S.posts = null;
     loadHome();
     toast("正在重新读取");
@@ -1363,9 +1461,28 @@
   try { saved = localStorage.getItem(KEY_STORE) || localStorage.getItem("nest.admin.pat.v1") || ""; } catch(e){}
   if (saved){ S.pat = saved; try { localStorage.setItem(KEY_STORE, saved); } catch(e){} }
 
-  loadHome().then(function(){
-    if (/[?&]selftest=1/.test(location.search)) selfTest();
-  });
+  window.__adminApp = {
+    setRole: function(role, name){
+      window.__adminRole = role;
+      var banner = document.getElementById("demoBanner");
+      if (role === "demo"){
+        S.pat = "";
+        document.body.classList.add("is-demo");
+        if (banner){
+          banner.hidden = false;
+          banner.textContent = "演示模式 · 只读浏览：六个模块都能翻，保存 / 上传 / 令牌 / 增删按钮都已关闭。要真正改网站，换管理员账号登录。";
+        }
+      } else {
+        document.body.classList.remove("is-demo");
+        if (banner) banner.hidden = true;
+      }
+    },
+    start: function(){
+      loadHome().then(function(){
+        if (/[?&]selftest=1/.test(location.search)) selfTest();
+      });
+    }
+  };
 
   /* ---------- 自检（只读，不写仓库） ---------- */
   async function selfTest(){
@@ -1492,6 +1609,198 @@
     document.body.appendChild(d);
   }
 
+})();
+</script>
+
+<script>
+/* ================= 登录门禁（PBKDF2 + 本地会话） ================= */
+(function(){
+  "use strict";
+
+  var PWKEY  = "nest.admin.pw.v3";
+  var SESKEY = "nest.admin.session.v3";
+  var KEEPKEY= "nest.admin.session.keep.v3";
+  var TTL  = 8 * 60 * 60 * 1000;
+  var KEEP = 30 * 24 * 60 * 60 * 1000;
+
+  var ACCOUNTS = [
+    { user:"byuyan", role:"admin", name:"郑宇彬", iter:150000,
+      salt:"MqK3RyAJ5mOs4iESvwdfSg==",
+      hash:"4fd127870bb8f1529b49338c42f6467110f9f6fa69d4a1fda14c822440f84791" },
+    { user:"demo", role:"demo", name:"演示账号", iter:150000,
+      salt:"ZAXfns1AeSC1bfLBSPoXeg==",
+      hash:"eb74cc5fdd48e80f056cef5573b9d9a640ee0165a4ba934a8fa5f0f995525488" }
+  ];
+
+  function $(s){ return document.querySelector(s); }
+  function b64ToBytes(b64){
+    var bin = atob(b64), n = bin.length, out = new Uint8Array(n);
+    for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function toHex(buf){
+    var b = new Uint8Array(buf), s = "";
+    for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+    return s;
+  }
+  function hasCrypto(){ return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey); }
+
+  async function derive(pass, saltB64, iter){
+    var enc = new TextEncoder();
+    var key = await crypto.subtle.importKey("raw", enc.encode(pass), { name:"PBKDF2" }, false, ["deriveBits"]);
+    var bits = await crypto.subtle.deriveBits(
+      { name:"PBKDF2", salt:b64ToBytes(saltB64), iterations:iter, hash:"SHA-256" }, key, 256);
+    return toHex(bits);
+  }
+
+  function overrides(){
+    try { return JSON.parse(localStorage.getItem(PWKEY) || "{}") || {}; } catch(e){ return {}; }
+  }
+  function accountOf(user){
+    var base = null;
+    for (var i = 0; i < ACCOUNTS.length; i++) if (ACCOUNTS[i].user === user) base = ACCOUNTS[i];
+    if (!base) return null;
+    var ov = overrides()[user];
+    if (!ov) return base;
+    return { user: base.user, role: base.role, name: base.name, iter: ov.iter || base.iter, salt: ov.salt, hash: ov.hash };
+  }
+  async function verify(user, pass){
+    if (!hasCrypto()) return null;
+    var acc = accountOf(user);
+    if (!acc) return null;
+    var got = await derive(pass, acc.salt, acc.iter);
+    return got === acc.hash ? acc : null;
+  }
+
+  function readSession(){
+    var raw = null;
+    try { raw = sessionStorage.getItem(SESKEY) || localStorage.getItem(KEEPKEY); } catch(e){}
+    if (!raw) return null;
+    try {
+      var s = JSON.parse(raw);
+      if (!s || !s.exp || s.exp < Date.now()) return null;
+      if (!accountOf(s.user)) return null;
+      return s;
+    } catch(e){ return null; }
+  }
+  function writeSession(s, keep){
+    try {
+      sessionStorage.setItem(SESKEY, JSON.stringify(s));
+      if (keep) localStorage.setItem(KEEPKEY, JSON.stringify(s));
+      else localStorage.removeItem(KEEPKEY);
+    } catch(e){}
+  }
+  function clearSession(){
+    try { sessionStorage.removeItem(SESKEY); localStorage.removeItem(KEEPKEY); } catch(e){}
+  }
+
+  var fails = 0, lockUntil = 0;
+
+  function setMsg(t, ok){
+    var el = $("#gMsg");
+    if (!el) return;
+    el.textContent = t || "";
+    el.className = "gate__msg" + (ok ? " ok" : "");
+  }
+  function mode(m){
+    var isPw = m === "pw";
+    $("#gNewWrap").hidden = !isPw;
+    $("#gSubmit").textContent = isPw ? "保存新密码" : "进入后台";
+    Array.prototype.forEach.call(document.querySelectorAll("#gateTabs button"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-gtab") === m);
+    });
+    $("#gate").setAttribute("data-mode", m);
+    setMsg("");
+    $("#gPass").value = "";
+    if ($("#gNew")) $("#gNew").value = "";
+  }
+
+  function unlock(acc){
+    var gate = $("#gate");
+    if (gate) gate.hidden = true;
+    document.body.style.overflow = "";
+    document.body.setAttribute("data-role", acc.role);
+    var app = window.__adminApp;
+    if (app && app.setRole) app.setRole(acc.role, acc.name);
+    if (app && app.start) app.start();
+  }
+
+  function boot(){
+    if (/[?&]selftest=1/.test(location.search)){
+      $("#gate").hidden = false;
+      document.body.style.overflow = "hidden";
+      if (window.__adminApp && window.__adminApp.start) window.__adminApp.start();
+      return;
+    }
+    var s = readSession();
+    if (s){ unlock(s); return; }
+    $("#gate").hidden = false;
+    document.body.style.overflow = "hidden";
+    mode("login");
+    setTimeout(function(){ var u = $("#gUser"); if (u) u.focus(); }, 80);
+  }
+
+  var tabs = $("#gateTabs");
+  if (tabs) tabs.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-gtab]");
+    if (b) mode(b.getAttribute("data-gtab"));
+  });
+
+  var form = $("#gateForm");
+  if (form) form.addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    if (Date.now() < lockUntil){
+      setMsg("失败次数太多，请 " + Math.ceil((lockUntil - Date.now()) / 1000) + " 秒后再试");
+      return;
+    }
+    var user = $("#gUser").value.trim().toLowerCase();
+    var pass = $("#gPass").value;
+    if (!user || !pass){ setMsg("账号和密码都要填"); return; }
+    if (!hasCrypto()){ setMsg("这个浏览器不支持加密接口，换 Chrome / Edge / Safari 试试"); return; }
+
+    setMsg("校验中…", true);
+    var acc = null;
+    try { acc = await verify(user, pass); } catch(e){ setMsg("校验出错：" + (e.message || e)); return; }
+
+    if (!acc){
+      fails++;
+      $("#gate").classList.add("is-shake");
+      setTimeout(function(){ $("#gate").classList.remove("is-shake"); }, 380);
+      $("#gPass").value = "";
+      if (fails >= 5){ lockUntil = Date.now() + 60000; fails = 0; setMsg("连续错 5 次，锁 60 秒"); }
+      else setMsg("账号或密码不对（还能试 " + (5 - fails) + " 次）");
+      return;
+    }
+
+    var m = $("#gate").getAttribute("data-mode") || "login";
+    if (m === "pw"){
+      var np = $("#gNew").value;
+      if (np.length < 6){ setMsg("新密码至少 6 位"); return; }
+      var saltBytes = crypto.getRandomValues(new Uint8Array(16));
+      var saltB64 = btoa(String.fromCharCode.apply(null, saltBytes));
+      var nh = await derive(np, saltB64, 150000);
+      var ov = overrides();
+      ov[acc.user] = { salt: saltB64, iter: 150000, hash: nh };
+      try { localStorage.setItem(PWKEY, JSON.stringify(ov)); } catch(e){}
+      mode("login");
+      $("#gUser").value = acc.user;
+      setMsg("改好了，用新密码登录吧（只在这台机器生效）", true);
+      return;
+    }
+
+    var keep = $("#gKeep").checked;
+    writeSession({ user: acc.user, role: acc.role, name: acc.name, exp: Date.now() + (keep ? KEEP : TTL) }, keep);
+    setMsg("欢迎回来", true);
+    unlock(acc);
+  });
+
+  var out = document.getElementById("btnOut");
+  if (out) out.addEventListener("click", function(){
+    clearSession();
+    location.reload();
+  });
+
+  boot();
 })();
 </script>
 </body>
