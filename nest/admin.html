@@ -189,7 +189,7 @@ body.is-demo .item .acts{display:none !important}
       <button class="primary gate__submit" type="submit" id="gSubmit">进入后台</button>
       <p class="gate__msg" id="gMsg"></p>
     </form>
-    <p class="gate__hint">想先看看？演示账号 <b>demo</b> / <b>demo2026</b>　只读，六个模块都能翻，不能保存。</p>
+    <p class="gate__hint">演示账号 <b>demo</b> / <b>demo2026</b> 已经填好了，直接点「进入后台」就能看。只读，六个模块都能翻，改不了东西；要真改网站，把账号换成 <b>byuyan</b>。</p>
     <p class="gate__hint gate__hint--dim">这是静态页上的轻量门禁：挡的是顺手点进来的人。真正决定能不能改网站的，是登录之后那枚 GitHub 令牌。</p>
   </div>
 </div>
@@ -1714,6 +1714,7 @@ body.is-demo .item .acts{display:none !important}
     setMsg("");
     $("#gPass").value = "";
     if ($("#gNew")) $("#gNew").value = "";
+    if (!isPw) { $("#gUser").value = "demo"; $("#gPass").value = "demo2026"; }
   }
 
   function unlock(acc){
