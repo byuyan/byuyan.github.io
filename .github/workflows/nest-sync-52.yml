@@ -1,0 +1,30 @@
+name: nest sync 52
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nest-sync-52.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and unzip
+        run: |
+          set -eux
+          curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/zUXFyhP2UL" -o /tmp/nest.zip
+          ls -l /tmp/nest.zip
+          unzip -o /tmp/nest.zip -d .
+          ls -l nest/admin.html
+      - name: commit
+        run: |
+          set -eux
+          git config user.name "byuyan"
+          git config user.email "byuyan@qq.com"
+          git add -A nest
+          git diff --cached --quiet || (git commit -m "admin: password gate, demo account, read cache" && git push)
