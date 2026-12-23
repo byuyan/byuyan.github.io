@@ -1,0 +1,27 @@
+name: nest sync 49
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nest-sync-49.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download and unzip
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/qFxBOIyFUk" -o /tmp/nest.zip
+          unzip -o /tmp/nest.zip -d .
+          ls -l nest/works.html nest/index.html
+      - name: commit
+        run: |
+          git config user.name "byuyan"
+          git config user.email "byuyan@qq.com"
+          git add -A nest
+          git diff --cached --quiet || (git commit -m "nest: works page from real projects, home works entry" && git push)
