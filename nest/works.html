@@ -40,9 +40,9 @@
 <main class="subwrap">
   <a class="backlink" href="index.html"><i></i>回小窝</a>
   <div class="subhead">
-    <div class="subhead__eyebrow">SELECTED WORK · 共 <b id="workCount">07</b> 个位置，已放 <b id="workFilled">0</b> 个</div>
+    <div class="subhead__eyebrow">SELECTED WORK · 共 <b id="workCount">08</b> 件</div>
     <h1 class="subhead__title">一些把想法做出来的证据</h1>
-    <p class="subhead__sub">七个位置先留着，做好一个填一个。每张卡片点开是我在里面具体做的那一段，以及最后交出了什么。</p>
+    <p class="subhead__sub">每一件都已经做完，点开卡片是我在里面具体做的那一段，以及最后交出了什么。这里的内容和介绍页的成果区是同一份数据，那边改了这边跟着变。</p>
   </div>
   <a class="wfeat" href="work-orb.html?v=20261108z7" aria-label="关于我">
     <span class="wfeat__orb">
@@ -67,9 +67,55 @@
       }).catch(function () { done = true; clearTimeout(t); fallback(); });
     })();
   </script>
-  <div class="wgrid" id="workGrid">
+  <div class="wgrid" id="liveWorks">
     <div class="subnote">正在读取…</div>
   </div>
+  <script src="about-site/assets/js/content.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById("liveWorks");
+      if (!box) return;
+      var data = window.PORTFOLIO_DEFAULT || {};
+      var list = Array.isArray(data.projects) ? data.projects.slice() : [];
+      var countEl = document.getElementById("workCount");
+      if (countEl) countEl.textContent = String(list.length).padStart(2, "0");
+      if (!list.length) { box.innerHTML = '<div class="subnote">还没有作品。</div>'; return; }
+      var esc = function (s) {
+        return String(s === undefined || s === null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      };
+      box.innerHTML = list.map(function (w, i) {
+        var cover = w.cover ? ("about-site/" + w.cover) : "";
+        var h = '<button class="work__top" type="button" aria-expanded="false">';
+        if (cover) h += '<img class="work__cover" src="' + esc(cover) + '" alt="' + esc(w.title) + ' 的封面" loading="lazy">';
+        h += '<div class="work__body">';
+        h += '<div class="work__caption">' + esc(w.title) + '<small>' + esc(w.category) + " · " + esc(w.year) + '</small></div>';
+        h += '<p class="work__summary">' + esc(w.summary) + '</p>';
+        h += '<div class="work__foot"><span class="work__hi">' + esc(w.highlight) + '</span>' +
+             '<span class="work__more"><span>展开细节</span>' +
+             '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 9l7 7 7-7"/></svg>' +
+             '</span></div>';
+        h += '</div></button>';
+        h += '<div class="work__detail"><p>' + esc(w.description) + '</p>';
+        h += '<dl class="work__rows"><dt>我做的</dt><dd>' + esc(w.role) + '</dd>' +
+             '<dt>交付物</dt><dd>' + esc((w.deliverables || []).join(" · ")) + '</dd></dl>';
+        if ((w.tags || []).length) {
+          h += '<div class="work__tags">' + w.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</div>';
+        }
+        if (w.id) h += '<a class="work__link" href="about-site/project.html?id=' + encodeURIComponent(w.id) + '">在介绍页看完整一页 ↗</a>';
+        if (w.link) h += '<a class="work__link" href="' + esc(w.link) + '" target="_blank" rel="noopener">直接打开 ↗</a>';
+        h += '</div>';
+        return '<article class="work" data-i="' + i + '">' + h + '</article>';
+      }).join("");
+      box.addEventListener("click", function (ev) {
+        var btn = ev.target.closest ? ev.target.closest(".work__top") : null;
+        if (!btn) return;
+        var card = btn.closest(".work");
+        var open = card.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
+  </script>
 </main>
 
 <script src="assets/js/sub.js?v=20261108z7"></script>
